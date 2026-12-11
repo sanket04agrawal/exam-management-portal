@@ -1,0 +1,6 @@
+{% extends 'emails/base.html' %}
+{% block content %}
+<p>Hello {{ student.name }},</p>
+<p>Your examination history export is ready. It contains <b>{{ rows }}</b> record(s).</p>
+<p>The CSV file <b>{{ filename }}</b> is attached to this email. You can also download it from your dashboard.</p>
+{% endblock %}

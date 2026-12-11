@@ -1,0 +1,20 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Local settings and secrets (copy the .env.example files)
+.env
+
+# Frontend (npm)
+node_modules/
+frontend/dist/
+
+# Runtime data created by the backend
+backend/instance/
+backend/exports/
+backend/reports/
+celerybeat-schedule*
+dump.rdb
+
+.DS_Store

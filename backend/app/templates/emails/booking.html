@@ -1,0 +1,18 @@
+{% extends 'emails/base.html' %}
+{% block content %}
+<p>Hello {{ booking.student.name }},</p>
+{% if action == 'booked' %}
+<p>Your slot has been <b style="color:#15803d;">booked</b> successfully.</p>
+{% elif action == 'cancelled' %}
+<p>Your booking has been <b style="color:#b91c1c;">cancelled</b>.</p>
+{% else %}
+<p>Your examination slot has been <b style="color:#b45309;">changed by the admin</b>. Please note the new details.</p>
+{% endif %}
+<table style="width:100%;border-collapse:collapse;border:1px solid #e5e7eb;">
+  <tr><td style="padding:6px 10px;background:#f9fafb;width:35%;"><b>Examination</b></td><td style="padding:6px 10px;">{{ booking.exam.name }} ({{ booking.exam.course.code }})</td></tr>
+  <tr><td style="padding:6px 10px;background:#f9fafb;"><b>Date and time</b></td><td style="padding:6px 10px;">{{ booking.slot.label }}</td></tr>
+  <tr><td style="padding:6px 10px;background:#f9fafb;"><b>Examiner</b></td><td style="padding:6px 10px;">{{ booking.slot.examiner.name }}</td></tr>
+  <tr><td style="padding:6px 10px;background:#f9fafb;"><b>Venue / link</b></td><td style="padding:6px 10px;">{{ booking.slot.venue or '' }} {{ booking.slot.meeting_link or '' }}</td></tr>
+  <tr><td style="padding:6px 10px;background:#f9fafb;"><b>Booking status</b></td><td style="padding:6px 10px;">{{ booking.status }}</td></tr>
+</table>
+{% endblock %}

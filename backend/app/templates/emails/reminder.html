@@ -1,0 +1,20 @@
+{% extends 'emails/base.html' %}
+{% block content %}
+<p>Hello {{ student.name }},</p>
+<p>This is a reminder for your upcoming examination{{ 's' if bookings|length > 1 }}:</p>
+{% for b in bookings %}
+<table style="width:100%;border-collapse:collapse;margin-bottom:16px;border:1px solid #e5e7eb;">
+  <tr><td style="padding:6px 10px;background:#f9fafb;width:35%;"><b>Examination</b></td>
+      <td style="padding:6px 10px;">{{ b.exam.name }} ({{ b.exam.course.code }} - {{ b.exam.course.name }})</td></tr>
+  <tr><td style="padding:6px 10px;background:#f9fafb;"><b>Date and time</b></td>
+      <td style="padding:6px 10px;">{{ b.slot.label }}{% if b.slot.date == today %} <b>(today)</b>{% else %} <b>(tomorrow)</b>{% endif %}</td></tr>
+  <tr><td style="padding:6px 10px;background:#f9fafb;"><b>Examiner</b></td>
+      <td style="padding:6px 10px;">{{ b.slot.examiner.name }}</td></tr>
+  <tr><td style="padding:6px 10px;background:#f9fafb;"><b>Venue / link</b></td>
+      <td style="padding:6px 10px;">{{ b.slot.venue or '' }} {% if b.slot.meeting_link %}<a href="{{ b.slot.meeting_link }}">{{ b.slot.meeting_link }}</a>{% endif %}</td></tr>
+  <tr><td style="padding:6px 10px;background:#f9fafb;"><b>Instructions</b></td>
+      <td style="padding:6px 10px;">{{ b.exam.instructions or 'No special instructions.' }}</td></tr>
+</table>
+{% endfor %}
+<p>All the best!</p>
+{% endblock %}

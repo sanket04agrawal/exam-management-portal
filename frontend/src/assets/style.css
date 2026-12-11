@@ -1,0 +1,86 @@
+/* Small additions on top of Bootstrap (no other CSS framework is used). */
+body {
+  background: #f4f6fb;
+  min-height: 100vh;
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.page-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.stat-card .stat-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.stat-card .stat-label {
+  color: #6c757d;
+  font-size: 0.85rem;
+}
+
+.card {
+  border: 0;
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.08);
+}
+
+.table > :not(caption) > * > * {
+  vertical-align: middle;
+}
+
+.table-sm td, .table-sm th {
+  white-space: nowrap;
+}
+
+.table-sm td.wrap, .table-sm th.wrap {
+  white-space: normal;
+}
+
+/* Toast messages: bottom-right, and clicks pass through so they never block buttons */
+.toast-area {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 1080;
+  width: min(360px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.hero {
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  color: #fff;
+  border-radius: 1rem;
+}
+
+.slot-option {
+  cursor: pointer;
+}
+
+.slot-option.selected {
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+}
+
+.chart-box {
+  position: relative;
+}
+
+/* Printable scorecard: hide everything except the scorecard */
+@media print {
+  .no-print, .navbar, .toast-area {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .card {
+    box-shadow: none;
+    border: 1px solid #dee2e6;
+  }
+}

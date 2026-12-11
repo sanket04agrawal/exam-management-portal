@@ -1,0 +1,48 @@
+{% extends 'emails/base.html' %}
+{% block content %}
+<h2 style="margin:0 0 4px 0;color:#1e3a8a;">Monthly Examination Report</h2>
+<p style="margin:0 0 16px 0;color:#6b7280;">{{ month_label }} &middot; generated on {{ generated_on }}</p>
+
+<table style="width:100%;border-collapse:separate;border-spacing:8px;margin:0 -8px 8px -8px;">
+  <tr>
+    {% for label, value in [('Examinations conducted', exams_conducted), ('Students evaluated', students_evaluated), ('Completed bookings', completed_bookings)] %}
+    <td style="background:#eff6ff;border-radius:6px;padding:12px;text-align:center;width:33%;">
+      <div style="font-size:24px;font-weight:bold;color:#1e3a8a;">{{ value }}</div>
+      <div style="font-size:12px;color:#374151;">{{ label }}</div>
+    </td>
+    {% endfor %}
+  </tr>
+  <tr>
+    {% for label, value in [('Pending evaluations', pending_evaluations), ('New bookings', new_bookings), ('Cancellations', cancellations)] %}
+    <td style="background:{{ '#fef3c7' if label == 'Pending evaluations' else '#f3f4f6' }};border-radius:6px;padding:12px;text-align:center;">
+      <div style="font-size:24px;font-weight:bold;">{{ value }}</div>
+      <div style="font-size:12px;color:#374151;">{{ label }}</div>
+    </td>
+    {% endfor %}
+  </tr>
+</table>
+
+<h3 style="color:#1e3a8a;">Examinations</h3>
+{% if exam_rows %}
+<table style="width:100%;border-collapse:collapse;font-size:13px;">
+  <tr style="background:#1e3a8a;color:#ffffff;">
+    <th style="padding:6px;text-align:left;">Examination</th><th style="padding:6px;">Course</th>
+    <th style="padding:6px;">Bookings</th><th style="padding:6px;">Evaluated</th><th style="padding:6px;">Average</th>
+  </tr>
+  {% for row in exam_rows %}
+  <tr style="background:{{ loop.cycle('#ffffff', '#f9fafb') }};">
+    <td style="padding:6px;">{{ row.name }} <span style="color:#6b7280;">({{ row.type }})</span></td>
+    <td style="padding:6px;text-align:center;">{{ row.course }}</td>
+    <td style="padding:6px;text-align:center;">{{ row.bookings }}</td>
+    <td style="padding:6px;text-align:center;">{{ row.evaluated }}</td>
+    <td style="padding:6px;text-align:center;">{{ '%g / %d' % (row.average, row.max_marks) if row.average is not none else '-' }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p>No examinations were held this month.</p>{% endif %}
+
+<h3 style="color:#1e3a8a;">Most active examiners</h3>
+{% if active_examiners %}
+<ol>{% for e in active_examiners %}<li>{{ e.name }} &mdash; {{ e.evaluations }} evaluation(s)</li>{% endfor %}</ol>
+{% else %}<p>No evaluations were submitted this month.</p>{% endif %}
+{% endblock %}

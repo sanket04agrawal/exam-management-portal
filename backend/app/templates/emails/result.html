@@ -1,0 +1,8 @@
+{% extends 'emails/base.html' %}
+{% block content %}
+<p>Hello {{ evaluation.student.name }},</p>
+<p>The result of <b>{{ booking.exam.name }}</b> ({{ booking.exam.course.code }}) has been published.</p>
+<p style="font-size:22px;margin:16px 0;"><b>{{ '%g' % evaluation.total_marks }}</b> / {{ booking.exam.max_marks }}</p>
+<p><b>Examiner feedback:</b> {{ evaluation.remarks }}</p>
+<p>Log in to the portal to see the full rubric breakdown and download your scorecard.</p>
+{% endblock %}

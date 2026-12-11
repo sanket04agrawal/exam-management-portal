@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e3a8a">
+  <title>Examination Management Portal</title>
+  <!-- "Add to desktop" (installable web app); files in public/ are copied as they are -->
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+</head>
+<body>
+  <!-- The whole UI is built by VueJS (src/). It talks to the Flask API only through src/api/. -->
+  <div id="app"></div>
+  <noscript><div style="padding: 2rem;">Please enable JavaScript to use the portal.</div></noscript>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
